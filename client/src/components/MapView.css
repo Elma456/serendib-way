@@ -1,0 +1,88 @@
+/* isolation keeps Leaflet's high z-index layers underneath the navbar and dialogs */
+.mv {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  min-height: 260px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #dcd6c4;
+  background: #dcead9;
+  box-shadow: 0 14px 34px rgba(16, 38, 31, 0.12);
+}
+.mv .leaflet-container {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-sans);
+  background: #dcead9;
+}
+/* warm, printed-travel-map tint on the tiles only (pins keep their colours) */
+.mv .leaflet-tile-pane { filter: saturate(0.82) sepia(0.14) brightness(1.02); }
+
+.mv .leaflet-bar { border: 0; box-shadow: 0 4px 14px rgba(16, 38, 31, 0.2); border-radius: 10px; overflow: hidden; }
+.mv .leaflet-bar a { color: var(--ink); }
+
+/* ---------- pins ---------- */
+.mv-pin-wrap { background: none; border: 0; }
+.mv-pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50% 50% 50% 4px;
+  rotate: -45deg;
+  background: var(--pin);
+  border: 2.5px solid #fff;
+  box-shadow: 0 5px 12px rgba(16, 38, 31, 0.35);
+  transition: scale 0.2s;
+}
+.mv-pin__face {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  rotate: 45deg;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1;
+}
+.mv-pin-wrap:hover .mv-pin { scale: 1.12; }
+.mv-pin.is-active { scale: 1.22; box-shadow: 0 0 0 5px rgba(217, 150, 43, 0.4), 0 8px 18px rgba(16, 38, 31, 0.4); }
+
+.mv-pin--saved::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 19px;
+  height: 19px;
+  rotate: 45deg;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  background: #d64545 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M12 21S2 15 2 8.5C2 5.4 4.4 3 7.4 3c2 0 3.7 1 4.6 2.6C12.9 4 14.600 3 16.6 3C19.6 3 22 5.400 22 8.5 22 15 12 21 12 21z'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+.mv-pin--stop .mv-pin__face { font: 700 13px var(--font-sans); color: var(--ink); }
+.mv-pin--ghost { opacity: 0.72; scale: 0.82; border-style: dashed; }
+
+/* marching dashes along the planned route */
+.mv-route { animation: mv-march 1.4s linear infinite; }
+@keyframes mv-march { to { stroke-dashoffset: -36; } }
+
+/* ---------- popup card ---------- */
+.mv .leaflet-popup-content-wrapper { border-radius: 14px; overflow: hidden; padding: 0; box-shadow: 0 14px 34px rgba(16, 38, 31, 0.25); }
+.mv .leaflet-popup-content { margin: 0; line-height: 1.45; }
+.mv .leaflet-popup-content p { margin: 0; }
+.mv .leaflet-container a.leaflet-popup-close-button { z-index: 2; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); }
+
+.mv-card img { width: 100%; height: 110px; object-fit: cover; }
+.mv-card__body { padding: 10px 12px 12px; }
+.mv-card__body h4 { font-family: var(--font-serif); font-size: 1rem; color: var(--ink); }
+.mv-card__body p { font-size: 0.76rem; color: var(--muted); }
+/* without a photo the close button sits on white, so it needs a dark colour */
+.mv-card--plain .mv-card__body { padding-right: 28px; }
+.mv .leaflet-popup:has(.mv-card--plain) a.leaflet-popup-close-button { color: var(--ink); text-shadow: none; }
+.mv-card__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.mv .leaflet-container .mv-card__actions a.cd-btn { color: var(--ink); }
+.mv .leaflet-container .mv-card__actions a.cd-btn--primary { color: #1b1305; }

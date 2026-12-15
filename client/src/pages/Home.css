@@ -1,0 +1,15 @@
+/* stops sideways-sliding sections from widening the page */
+.home { overflow-x: clip; }
+
+.scrollbar {
+  position: fixed;
+  z-index: 120;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1f7a63, var(--amber), #d64545);
+  transform-origin: left;
+  scale: 0 1;
+  pointer-events: none;
+}

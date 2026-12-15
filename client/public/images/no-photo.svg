@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="#e7e2d1"/>
+  <path d="M0 235 105 135l62 55 66-82 167 127v65H0Z" fill="#c9d3c2"/>
+  <path d="M0 262 92 205l80 40 88-60 140 77v38H0Z" fill="#a9bdae"/>
+  <circle cx="300" cy="80" r="26" fill="#e0b25c"/>
+  <text x="200" y="283" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#2f4a40">Photo unavailable</text>
+</svg>

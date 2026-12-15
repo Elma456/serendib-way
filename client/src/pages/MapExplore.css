@@ -1,0 +1,18 @@
+.mx-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem;
+  margin-bottom: 1.4rem;
+}
+.mx-toolbar .cd-input { flex: 1 1 230px; width: auto; }
+.mx-saved { color: var(--coral); }
+.mx-saved.is-on { background: var(--coral); border-color: var(--coral); color: #fff; }
+.mx-count { margin-bottom: 0.6rem; }
+.mx-filled { fill: currentColor; }
+.mx-list { max-height: calc(100vh - 140px); overflow-y: auto; padding: 2px; align-content: start; }
+
+@media (max-width: 880px) {
+  .mx-list { max-height: none; overflow: visible; }
+}

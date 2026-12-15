@@ -1,0 +1,25 @@
+.popular__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.popular__head .btn-outline { border-radius: 999px; }
+
+.popular__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.3rem;
+}
+
+/* the middle column sits a little lower, like cards laid on a table */
+@media (min-width: 901px) {
+  .popular { padding-bottom: 7rem; }
+  .popular__grid > :nth-child(3n + 2) { translate: 0 2.2rem; }
+}
+@media (max-width: 900px) { .popular__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  .popular__grid { grid-template-columns: 1fr; }
+  .popular__head { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,47 @@
+.pf { display: flex; flex-direction: column; gap: 14px; }
+.pf h2 { margin: 0 0 4px; color: #1b2e1f; }
+.pf label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .9rem; color: #1b2e1f; }
+.pf input:not([type='checkbox']):not([type='file']), .pf select, .pf textarea {
+  padding: 10px 12px; border: 1px solid #dcd8c9; border-radius: 10px;
+  font: inherit; font-weight: 400; background: #fff; color: #1b2e1f;
+}
+.pf input:focus, .pf select:focus, .pf textarea:focus { outline: 2px solid #d99a2b; border-color: transparent; }
+.pf__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pf input[type='file'] { max-width: 100%; }
+.pf__label { display: block; font-weight: 600; font-size: .9rem; color: #1b2e1f; margin-bottom: 8px; }
+.pf__hint { margin: -6px 0 0; font-size: .8rem; color: #8a8a7a; }
+.pf__check { flex-direction: row !important; align-items: center; gap: 10px !important; }
+.pf__thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; margin-bottom: 12px; }
+.pf__thumb { position: relative; width: 110px; height: 80px; padding: 0; border: 2px solid #dcd8c9; border-radius: 10px; overflow: hidden; background: #fff; cursor: pointer; }
+.pf__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pf__thumb span {
+  position: absolute; inset: auto 0 0 0; background: rgba(27, 46, 31, .8);
+  color: #fff; font-size: .7rem; padding: 3px 0; text-align: center;
+}
+.pf__thumb.is-removed { border-color: #b3261e; }
+.pf__thumb.is-removed img { opacity: .35; }
+.pf__thumb.is-removed span { background: #b3261e; }
+
+/* round red remove button on newly chosen previews (style from the place-form__photo-remove button) */
+.pf__x {
+  position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border: 0; border-radius: 50%;
+  background: #b3261e; color: #fff; cursor: pointer; font-size: .7rem; line-height: 1;
+}
+.pf__x:hover { background: #8f1e18; }
+
+.pf__error { background: #fdecea; color: #b3261e; padding: 10px 14px; border-radius: 10px; font-size: .9rem; margin: 8px 0; }
+.pf__actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+.btn { padding: 10px 20px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn--primary { background: #d99a2b; color: #fff; }
+.btn--primary:hover:not(:disabled) { background: #c48820; }
+.btn--ghost { background: #fff; color: #1b2e1f; border-color: #dcd8c9; }
+.btn--danger { background: #fff; color: #b3261e; border-color: #e6b8b4; }
+.btn--danger:hover:not(:disabled) { background: #fdecea; }
+
+@media (max-width: 560px) { .pf__row { grid-template-columns: 1fr; } }
+
+/* the site's ghost button is white-on-photo; inside this form it needs dark text */
+.pf .btn--ghost { background: #fff; color: #1b2e1f; border-color: #cfcab8; }
+.pf .btn--ghost:hover:not(:disabled) { background: #f4eedc; }

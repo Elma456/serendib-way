@@ -1,0 +1,32 @@
+.hmap {
+  background:
+    repeating-radial-gradient(circle at 0% 100%, transparent 0 42px, rgba(31, 122, 99, 0.07) 42px 43px),
+    #f4efdd;
+}
+.hmap__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; align-items: center; }
+.hmap__steps { list-style: none; display: grid; gap: 0.7rem; margin: 1.5rem 0; }
+.hmap__steps li { display: flex; align-items: center; gap: 0.8rem; font-size: 0.9rem; font-weight: 500; }
+.hmap__steps span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(16, 38, 31, 0.12);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1.8);
+}
+.hmap__steps li:hover span { transform: scale(1.2) rotate(-10deg); }
+.hmap__actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.hmap__filters { margin-bottom: 0.8rem; }
+.hmap__map { height: 480px; }
+
+/* pins drop onto the map, when it scrolls into view and when the filter changes */
+.hmap .reveal.is-visible .mv-pin { animation: hmap-drop 0.65s 0.25s cubic-bezier(0.3, 0.7, 0.3, 1.5) both; }
+@keyframes hmap-drop { from { opacity: 0; translate: 0 -34px; } }
+
+@media (max-width: 860px) {
+  .hmap__grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .hmap__map { height: 360px; }
+}

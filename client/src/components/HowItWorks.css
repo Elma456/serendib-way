@@ -1,0 +1,115 @@
+/* --x / --y (tuk-tuk position) and --p (0 to 1) are set while scrolling */
+.how {
+  color: #fff;
+  background:
+    repeating-radial-gradient(circle at 88% 12%, transparent 0 46px, rgba(255, 255, 255, 0.05) 46px 47px),
+    repeating-radial-gradient(circle at 6% 96%, transparent 0 38px, rgba(242, 185, 80, 0.07) 38px 39px),
+    linear-gradient(150deg, #081f1a, #0f2e26 55%, #174a3d);
+}
+.how__head { text-align: center; }
+.how__head .tag { justify-content: center; color: #f2b950; }
+.how__head .section-sub { margin-inline: auto; color: rgba(255, 255, 255, 0.7); }
+
+.how__stage { --x: 100%; --y: 40%; --p: 1; position: relative; margin-top: 1.5rem; }
+
+/* ---------- road ---------- */
+.how__road { position: relative; height: 200px; }
+.how__road svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.how__road path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.how__track { stroke: rgba(255, 255, 255, 0.24); stroke-width: 3; stroke-dasharray: 2 10; }
+.how__done {
+  stroke: #f2b950;
+  stroke-width: 4;
+  clip-path: inset(-20px calc(100% - var(--x)) -20px -20px);
+}
+
+.how__pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  translate: -50% -50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: #0f2e26;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: background 0.35s, border-color 0.35s, color 0.35s, scale 0.45s cubic-bezier(0.2, 0.8, 0.2, 2);
+}
+.how__pin.is-lit {
+  scale: 1.18;
+  border-color: #fff;
+  background: #f2b950;
+  color: #1b1305;
+  box-shadow: 0 0 0 7px rgba(242, 185, 80, 0.22);
+}
+
+.how__tuk {
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -100%;
+  font-size: 2.3rem;
+  line-height: 1;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+.how__tuk span { display: block; scale: -1 1; animation: how-bump 0.5s ease-in-out infinite alternate; }
+@keyframes how-bump { to { translate: 0 -3px; } }
+
+/* ---------- step cards ---------- */
+.how__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.4rem; list-style: none; }
+.step {
+  position: relative;
+  padding: 1.8rem 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  opacity: 0.55;
+  transform: translateY(18px);
+  transition: opacity 0.5s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.5s, background 0.5s;
+}
+.step.is-lit { opacity: 1; transform: none; border-color: rgba(242, 185, 80, 0.55); background: rgba(255, 255, 255, 0.09); }
+.step.is-lit:hover { transform: translateY(-6px); }
+.step__num {
+  position: absolute;
+  top: 0.4rem;
+  right: 1.1rem;
+  font-family: var(--font-serif);
+  font-size: 3.4rem;
+  font-weight: 700;
+  color: rgba(242, 185, 80, 0.22);
+}
+.step__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1.1rem;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  color: #1b1305;
+  background: #f2b950;
+}
+.step h3 { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; }
+.step p { margin-top: 0.5rem; font-size: 0.85rem; line-height: 1.7; color: rgba(255, 255, 255, 0.76); }
+
+/* narrow screens: the road runs down the left side instead */
+@media (max-width: 800px) {
+  .how__road { position: absolute; top: 0; bottom: 0; left: 0; width: 38px; height: auto; }
+  .how__road svg, .how__pin, .how__tuk { display: none; }
+  .how__road::before, .how__road::after {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 0;
+    width: 3px;
+    border-radius: 3px;
+  }
+  .how__road::before { bottom: 0; background: rgba(255, 255, 255, 0.18); }
+  .how__road::after { height: calc(var(--p) * 100%); background: #f2b950; }
+  .how__grid { grid-template-columns: 1fr; gap: 1rem; margin-top: 0; padding-left: 3rem; }
+}

@@ -1,0 +1,116 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.3s;
+}
+/* a thin dotted "route" under the bar */
+.navbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--amber) 0 7px, transparent 7px 14px);
+  opacity: 0.7;
+}
+.navbar.is-scrolled { box-shadow: 0 6px 24px rgba(16, 38, 31, 0.1); }
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+}
+
+.navbar__logo { display: flex; align-items: center; gap: 0.6rem; }
+.navbar__mark {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: linear-gradient(135deg, #2e8b6f, var(--amber));
+  transition: transform 0.3s;
+}
+.navbar__mark::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: var(--white);
+}
+.navbar__logo:hover .navbar__mark { transform: rotate(-45deg) translate(2px, -2px); }
+.navbar__logo b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.navbar__logo small {
+  display: block;
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.navbar__menu { display: flex; align-items: center; gap: 1.6rem; }
+.navbar__menu ul { display: flex; gap: 0.2rem; }
+.navbar__menu ul a {
+  display: block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.navbar__menu ul a:hover { background: #f4eedc; }
+.navbar__menu ul a.active { background: #10261f; color: #fff; }
+
+.navbar__auth { display: flex; align-items: center; gap: 1.1rem; }
+.navbar__login { font-size: 0.82rem; font-weight: 500; white-space: nowrap; }
+.navbar__login:hover { color: var(--amber-dark); }
+
+/* profile avatar + greeting inside the navbar profile link */
+.nav-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.navbar__toggle { display: none; }
+
+@media (max-width: 1080px) {
+  .navbar__toggle { display: block; }
+  .navbar__menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
+    padding: 1.5rem 1.25rem 1.8rem;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    max-height: calc(100vh - 62px);
+    overflow-y: auto;
+  }
+  .navbar__menu.is-open { display: flex; }
+  .navbar__menu ul { flex-direction: column; gap: 0.4rem; }
+}

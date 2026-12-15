@@ -1,0 +1,7 @@
+.lp { display: flex; flex-direction: column; gap: 8px; }
+.lp .lp__map { height: 380px; flex: none; box-shadow: none; border-radius: 12px; }
+.lp .leaflet-container.leaflet-grab { cursor: crosshair; }
+.lp .leaflet-dragging.leaflet-grab { cursor: move; }
+.lp .mv-pin-wrap.leaflet-marker-draggable { cursor: move; }
+.lp__status { margin: 0; font-size: .82rem; color: #5c6358; }
+.lp__status.is-bad { color: #b3261e; font-weight: 600; }
